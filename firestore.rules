@@ -1,0 +1,8 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // O navegador acessa os dados somente pela API Node.js com Firebase Admin.
+    // O SDK Admin ignora estas regras; proteja o servidor e nunca exponha credenciais.
+    match /{document=**} { allow read, write: if false; }
+  }
+}
